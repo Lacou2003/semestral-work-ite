@@ -41,14 +41,15 @@ Students, travelers, anyone who needs a quick conversion with official rates.
 ## Program flow
 
 ```mermaid
+%%{init: {"flowchart": {"htmlLabels": false}}}%%
 flowchart TD
-    A["Start<br>amount, FROM, TO"] --> B{"Amount<br>valid?"}
-    B -- no --> E1["Error:<br>invalid amount"]
-    B -- yes --> C["Download<br>CNB rates"]
-    C -- fails --> E2["Error:<br>no connection"]
+    A["Start: amount, FROM, TO"] --> B{"Amount valid?"}
+    B -- no --> E1["Error: invalid amount"]
+    B -- yes --> C["Download CNB rates"]
+    C -- fails --> E2["Error: no connection"]
     C -- ok --> D["Parse rates"]
-    D --> F{"Currencies<br>known?"}
-    F -- no --> E3["Error:<br>unknown currency"]
-    F -- yes --> G["Convert<br>FROM → CZK → TO"]
-    G --> H["Print result<br>+ rate date"]
+    D --> F{"Currencies known?"}
+    F -- no --> E3["Error: unknown currency"]
+    F -- yes --> G["Convert FROM to CZK to TO"]
+    G --> H["Print result and rate date"]
 ```
