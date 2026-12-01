@@ -15,7 +15,7 @@ Japan|yen|100|JPY|15.812"""
 
 #Class for testing in python
 class TestParseRates(unittest.TestCase):
-    #test name
+    """Tests for parse_rates."""
     def test_dates(self):
         #define parser results
         dates, rates = parse_rates(SAMPLE)
